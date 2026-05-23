@@ -1,0 +1,44 @@
+<section class="section-card">
+	<div class="section-head">
+		<div>
+			<span class="badge">STOCK</span>
+			<h1>Monitoring Stok Bahan Ajar</h1>
+			<p class="muted">Pantau stok, safety, dan catatan logistik untuk setiap paket.</p>
+		</div>
+	</div>
+
+	<div class="table-wrap">
+		<table class="stock-table">
+			<thead>
+				<tr>
+					<th>Kode</th>
+					<th>Judul</th>
+					<th>Kategori</th>
+					<th>UPBJJ</th>
+					<th>Rak</th>
+					<th>Harga</th>
+					<th>Qty</th>
+					<th>Status</th>
+					<th>Catatan</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr v-for="item in stok" :key="item.kode">
+					<td class="mono">{{ item.kode }}</td>
+					<td>{{ item.judul }}</td>
+					<td>{{ item.kategori }}</td>
+					<td>{{ item.upbjj }}</td>
+					<td>{{ item.lokasiRak }}</td>
+					<td class="mono">{{ formatRupiah(item.harga) }}</td>
+					<td class="mono">{{ item.qty }}</td>
+					<td>
+						<span class="status" :class="{ 'status-low': item.qty <= item.safety }">
+							{{ getStockStatus(item) }}
+						</span>
+					</td>
+					<td><span v-html="item.catatanHTML"></span></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</section>
